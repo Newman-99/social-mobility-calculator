@@ -1,0 +1,12 @@
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+src
+README.md
+*.zip
+*.csv
+*.gif
+843.jpg
+9730128f-*
+.DS_Store

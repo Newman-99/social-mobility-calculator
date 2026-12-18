@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venezuela Social Mobility Calculator</title>
+  <link rel="icon" type="image/png" href="brand-icon.png" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <header class="page-header">
+    <img
+      src="brand-icon.png"
+      alt="Social Mobility Calculator Brand Icon"
+      class="brand-icon"
+      width="88"
+      height="88"
+    />
+    <div class="header-text">
+      <h1>Venezuela <span class="brand-accent">Social Mobility</span> Calculator</h1>
+      <p class="subtitle">
+        Analyze household economy, health, family background, education, and career indicators to project social mobility outcomes and make better decisions for the future.
+      </p>
+    </div>
+  </header>
+
+  <form id="mobilityForm">
+    <!-- Section 1: Economy -->
+    <fieldset>
+      <legend><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i> 1. Economy (Venezuela)</legend>
+
+      <label for="monthlyIncomeUsd">Total Monthly Household Income (USD $)
+        <input
+          type="number"
+          id="monthlyIncomeUsd"
+          min="0"
+          step="10"
+          placeholder="e.g., 250"
+          required
+        />
+      </label>
+
+      <label for="assets">Do your parents own a house or business?
+        <select id="assets" required>
+          <option value="no property">Neither (Renting or Living with Relatives)</option>
+          <option value="own house">Own House</option>
+          <option value="own house and business or land">Own House + Business / Land</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <!-- Section 2: Health -->
+    <fieldset>
+      <legend><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> 2. Health</legend>
+
+      <label for="personalHealth">Your Current Health Status
+        <select id="personalHealth" required>
+          <option value="excellent (no chronic conditions)">Excellent (No chronic conditions)</option>
+          <option value="good (minor or occasional issues)">Good (Minor or occasional issues)</option>
+          <option value="fair (managed chronic condition)">Fair (Managed chronic condition, e.g., asthma or mild hypertension)</option>
+          <option value="poor (serious chronic or limiting condition)">Poor (Serious chronic or limiting condition)</option>
+        </select>
+      </label>
+
+      <label for="familyGeneticRisk">Family Genetic &amp; Chronic Health Risk (Future Health)
+        <select id="familyGeneticRisk" required>
+          <option value="none">
+            None — No known genetic or chronic illnesses in parents or grandparents
+          </option>
+          <option value="moderate">
+            Moderate — Common manageable chronic conditions in the family (e.g., high blood pressure, mild asthma, thyroid issues, joint or bone problems)
+          </option>
+          <option value="high">
+            High — Serious or multiple hereditary/chronic diseases in the family (e.g., diabetes, heart disease, cancer, kidney disease, or severe lung/organ conditions)
+          </option>
+        </select>
+      </label>
+
+      <label for="healthcare">Healthcare Access
+        <select id="healthcare" required>
+          <option value="public healthcare only">Public Healthcare Only</option>
+          <option value="public with social security">Public with Social Security (IVSS)</option>
+          <option value="private health insurance">Private Health Insurance</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <!-- Section 3: Family -->
+    <fieldset>
+      <legend><i class="fa-solid fa-people-roof" aria-hidden="true"></i> 3. Family</legend>
+
+      <label for="parentEducation">Parents' Highest Level of Education
+        <select id="parentEducation" required>
+          <option value="incomplete primary">Incomplete Primary</option>
+          <option value="complete primary">Complete Primary</option>
+          <option value="complete secondary">Complete Secondary (High School)</option>
+          <option value="university degree">University Degree</option>
+        </select>
+      </label>
+
+      <label for="siblings">Number of Brothers and Sisters
+        <input type="number" id="siblings" min="0" max="15" value="1" required />
+      </label>
+
+      <label for="area">Area Where You Live in Venezuela
+        <select id="area" required>
+          <option value="Greater Caracas">Greater Caracas</option>
+          <option value="major city (e.g., Valencia, Maracaibo, Barquisimeto)">Major City</option>
+          <option value="medium or small city">Medium or Small City</option>
+          <option value="rural area">Rural Area</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <!-- Section 4: Education -->
+    <fieldset>
+      <legend><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> 4. Education</legend>
+
+      <label for="userEducation">Your Highest Completed (or Current) Level of Studies
+        <select id="userEducation" required>
+          <option value="primary">Primary School</option>
+          <option value="secondary">Secondary School (High School)</option>
+          <option value="technical degree">Technical / Vocational Degree (TSU)</option>
+          <option value="university degree">University Degree or Higher</option>
+        </select>
+      </label>
+
+      <label for="schoolType">Type of School / University
+        <select id="schoolType" required>
+          <option value="public">Public</option>
+          <option value="private">Private</option>
+        </select>
+      </label>
+
+      <label>Extra Studies &amp; Additional Skills (Select all that apply)</label>
+      <div class="checkbox-group" id="extraStudiesGroup">
+        <label class="checkbox-item">
+          <input type="checkbox" name="extraStudies" value="Languages (e.g., English)" />
+          Languages (e.g., English, Portuguese)
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" name="extraStudies" value="Accounting, Finance and Administration" />
+          Accounting, Finance &amp; Administration
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" name="extraStudies" value="Digital, Tech and AI Tools" />
+          Digital, Tech &amp; AI Tools (Excel, coding, data)
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" name="extraStudies" value="Technical and Practical Trades" />
+          Technical &amp; Practical Trades (mechanics, electricity, design)
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" name="extraStudies" value="Sales, Marketing and Business" />
+          Sales, Marketing &amp; Business
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" name="extraStudies" value="Postgraduate or Professional Certification" />
+          Postgraduate or Professional Certification
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Section 5: Career & Work -->
+    <fieldset>
+      <legend><i class="fa-solid fa-briefcase" aria-hidden="true"></i> 5. Career &amp; Work</legend>
+
+      <label for="workArea">Work Area / Professional Field
+        <select id="workArea" required>
+          <option value="Technology and IT">Technology &amp; IT</option>
+          <option value="Engineering, Oil and Industry">Engineering, Oil &amp; Industry</option>
+          <option value="Healthcare and Medicine">Healthcare &amp; Medicine</option>
+          <option value="Finance, Business and Administration">Finance, Business &amp; Administration</option>
+          <option value="Commerce, Sales and Retail">Commerce, Sales &amp; Retail</option>
+          <option value="Education and Social Sciences">Education &amp; Social Sciences</option>
+          <option value="Law and Public Sector">Law &amp; Public Sector</option>
+          <option value="Trades, Construction and Mechanics">Trades, Construction &amp; Mechanics</option>
+          <option value="Agriculture and Food Production">Agriculture &amp; Food Production</option>
+          <option value="Services, Transport and Hospitality">Services, Transport &amp; Hospitality</option>
+        </select>
+      </label>
+
+      <label for="employmentType">Employment Type
+        <select id="employmentType" required>
+          <option value="informal job">Informal Job</option>
+          <option value="self-employed">Self-Employed</option>
+          <option value="formal private sector job">Formal Private Sector Job</option>
+          <option value="public sector job">Public Sector Job</option>
+          <option value="student">Student (Entering Job Market Soon)</option>
+        </select>
+      </label>
+
+      <label for="parentJob">Parents' Occupation Complexity
+        <select id="parentJob" required>
+          <option value="low complexity">Low Complexity (Basic Manual Work)</option>
+          <option value="medium complexity">Medium Complexity (Clerical / Technical)</option>
+          <option value="high complexity">High Complexity (Management / Professional)</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <button type="submit">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      Calculate Concrete Results
+    </button>
+  </form>
+
+  <div id="results"></div>
+
+  <!-- El orden importa: primero se carga la base de conocimiento en memoria -->
+  <script src="context.js?v=7"></script>
+  <script src="app.js?v=7"></script>
+</body>
+</html>
